@@ -50,6 +50,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Al saltar a una sección, el título queda debajo de la barra fija y no tapado por ella. */
+  scroll-padding-top: 96px;
 }
 
 body {

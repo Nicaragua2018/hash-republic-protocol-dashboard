@@ -28,7 +28,7 @@ export default function Footer() {
             style={{ height: 72, width: 'auto', marginBottom: 12, marginLeft: -8 }}
           />
           <p style={{ color: 'rgba(255,255,255,0.85)', maxWidth: 360, fontSize: '0.9rem' }}>
-            Las instituciones también son tecnologías. Construimos herramientas abiertas y verificables para
+            Las instituciones también son tecnología. Construimos herramientas abiertas y verificables para
             cooperar, deliberar y decidir juntos.
           </p>
         </div>
@@ -101,7 +101,7 @@ export default function Footer() {
           color: 'rgba(255,255,255,0.6)',
         }}
       >
-        © {CURRENT_YEAR} OpenCivic Solutions · Las instituciones también son tecnologías.
+        © {CURRENT_YEAR} OpenCivic Solutions · Las instituciones también son tecnología.
       </div>
 
       <style>{`
