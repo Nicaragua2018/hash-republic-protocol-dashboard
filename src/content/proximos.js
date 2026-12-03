@@ -6,17 +6,11 @@
 
 const PROXIMOS = [
   {
-    fecha: '2026-11-30',
+    fecha: '2026-12-07',
     titulo: 'La necesaria modernización de las instituciones públicas',
     slug: 'de-las-instituciones-analogicas-a-las-instituciones-programables',
     sinopsis:
       'La democracia está agotada y desactualizada. Votamos como en el siglo pasado y hacemos trámites pensados para el papel. Qué cambiar, qué proteger y por qué hay motivos de sobra para la esperanza.',
-  },
-  {
-    fecha: '2026-12-07',
-    titulo: 'La democracia de las abejas',
-    sinopsis:
-      'Cada primavera, miles de abejas deben elegir un nuevo hogar sin jefe, sin campaña y sin fraude, y suelen elegir el mejor. Lo que la ciencia descubrió sobre cómo deciden juntas puede enseñarnos a decidir mejor.',
   },
   {
     fecha: '2026-12-14',
