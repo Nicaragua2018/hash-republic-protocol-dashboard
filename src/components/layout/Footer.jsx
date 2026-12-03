@@ -21,10 +21,11 @@ export default function Footer() {
       >
         <div>
           <img
-            src="/opencivic-icono-invertido.svg"
-            alt=""
-            aria-hidden="true"
-            style={{ width: 48, height: 48, marginBottom: 12 }}
+            src="/opencivic-horizontal-invertido.svg"
+            alt="OpenCivic Solutions"
+            width="184"
+            height="72"
+            style={{ height: 72, width: 'auto', marginBottom: 12, marginLeft: -8 }}
           />
           <p style={{ color: 'rgba(255,255,255,0.85)', maxWidth: 360, fontSize: '0.9rem' }}>
             Las instituciones también son tecnologías. Construimos herramientas abiertas y verificables para
@@ -83,10 +84,7 @@ export default function Footer() {
             </a>
           </p>
           <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.9rem' }}>
-            Seguridad:{' '}
-            <a href="mailto:info@opencivicsolutions.org" style={{ color: 'var(--oc-yellow)' }}>
-              info@opencivicsolutions.org
-            </a>
+            Seguridad: <span style={{ color: 'var(--oc-yellow)' }}>info@opencivicsolutions.org</span>
           </p>
           <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.8rem', marginTop: 12 }}>
             Código AGPL-3.0 · Contenido CC BY-SA 4.0 · Datos ODbL
