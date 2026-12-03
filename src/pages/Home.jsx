@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import { PAGES } from '../content/seo';
-import { getPostBySlug } from '../content/posts';
+import posts, { getPostBySlug } from '../content/posts';
 import DESTACADOS from '../content/destacados';
 import { formatDate } from '../content/format';
 import Recorrido from '../components/recorrido/Recorrido.jsx';
@@ -46,6 +46,41 @@ const FORMULA = [
 ];
 
 const [PARA_EMPEZAR, ...DESTACADAS] = DESTACADOS.map(getPostBySlug).filter(Boolean);
+
+// Lo último publicado que no está ya entre las destacadas, para que Inicio
+// no se quede atrás cuando sale un artículo nuevo.
+const RECIENTES = [...posts]
+  .filter((p) => !DESTACADOS.includes(p.slug))
+  .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+  .slice(0, 3);
+
+function TarjetaEntrada({ post }) {
+  return (
+    <Link
+      to={`/blog/${post.slug}`}
+      className="oc-card oc-tarjeta-entrada"
+      style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
+    >
+      {post.image && (
+        <img
+          src={post.image}
+          alt=""
+          aria-hidden="true"
+          className="oc-illustration"
+          style={{ width: '100%', marginBottom: 16 }}
+        />
+      )}
+      <p style={{ fontSize: '0.8rem', color: 'var(--oc-ink)', opacity: 0.7, marginBottom: 8 }}>
+        {formatDate(post.date)}
+      </p>
+      <h3>{post.title}</h3>
+      <p style={{ fontSize: '0.92rem' }}>{post.dek}</p>
+      <span style={{ color: 'var(--oc-blue)', fontWeight: 600, fontSize: '0.9rem' }}>
+        Leer el artículo &rarr;
+      </span>
+    </Link>
+  );
+}
 
 export default function Home() {
   return (
@@ -210,32 +245,19 @@ export default function Home() {
           )}
           <div className="oc-grid oc-grid--3">
             {DESTACADAS.map((post) => (
-              <Link
-                to={`/blog/${post.slug}`}
-                className="oc-card oc-tarjeta-entrada"
-                key={post.slug}
-                style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
-              >
-                {post.image && (
-                  <img
-                    src={post.image}
-                    alt=""
-                    aria-hidden="true"
-                    className="oc-illustration"
-                    style={{ width: '100%', marginBottom: 16 }}
-                  />
-                )}
-                <p style={{ fontSize: '0.8rem', color: 'var(--oc-ink)', opacity: 0.7, marginBottom: 8 }}>
-                  {formatDate(post.date)}
-                </p>
-                <h3>{post.title}</h3>
-                <p style={{ fontSize: '0.92rem' }}>{post.dek}</p>
-                <span style={{ color: 'var(--oc-blue)', fontWeight: 600, fontSize: '0.9rem' }}>
-                  Leer el artículo &rarr;
-                </span>
-              </Link>
+              <TarjetaEntrada post={post} key={post.slug} />
             ))}
           </div>
+          {RECIENTES.length > 0 && (
+            <>
+              <h3 style={{ margin: '40px 0 16px' }}>Lo más reciente</h3>
+              <div className="oc-grid oc-grid--3">
+                {RECIENTES.map((post) => (
+                  <TarjetaEntrada post={post} key={post.slug} />
+                ))}
+              </div>
+            </>
+          )}
           <div style={{ marginTop: 24 }}>
             <Link to="/blog" className="oc-btn oc-btn--outline">
               Ver todas las entradas
