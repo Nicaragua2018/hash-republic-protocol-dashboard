@@ -6,12 +6,6 @@
 
 const PROXIMOS = [
   {
-    fecha: '2026-11-30',
-    titulo: 'Las abejas no tienen caudillos: lo que un enjambre, vTaiwan y Nepal le enseñan a Nicaragua Decide',
-    sinopsis:
-      '¿Por qué callamos cuando todos parecen estar de acuerdo? Un enjambre de 10.000 abejas elige casa sin jefes y casi siempre acierta. Lo que las abejas, vTaiwan y Nepal enseñan para decidir juntos sin caudillos.',
-  },
-  {
     fecha: '2026-12-07',
     titulo: 'La necesaria modernización de las instituciones públicas',
     slug: 'de-las-instituciones-analogicas-a-las-instituciones-programables',

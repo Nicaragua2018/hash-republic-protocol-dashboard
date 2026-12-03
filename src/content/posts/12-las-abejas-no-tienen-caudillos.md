@@ -2,7 +2,7 @@
 slug: las-abejas-no-tienen-caudillos
 title: "Las abejas no tienen caudillos: lo que un enjambre, vTaiwan y Nepal le enseñan a Nicaragua Decide"
 dek: "¿Por qué seguimos al que más grita? Un enjambre de abejas, el caso Uber en Taiwán y la votación en Discord de Nepal muestran cómo decide bien un grupo, y cómo se rompe."
-date: 2026-11-30
+date: 2026-12-02
 author: Equipo OpenCivic
 ia: asistido
 image: /ilustracion-abejas-caudillos.svg
