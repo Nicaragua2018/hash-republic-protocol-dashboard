@@ -1,13 +1,13 @@
-// Corre después de `vite build`. El bundle sigue siendo una SPA normal
-// (el <div id="root"> se queda vacío y React la monta igual que siempre);
-// lo único que este script genera es, para cada ruta real, su propio
-// <title>/<meta>/Open Graph en un archivo .../index.html propio, más
-// sitemap.xml, rss.xml y robots.txt. Así, compartir un enlace en
-// WhatsApp/X/LinkedIn muestra el título y la imagen correctos, y una URL
-// que no existe no tiene carpeta — nginx le responde 404 de verdad.
+// Corre después de `vite build` y `vite build --ssr` (ver package.json). Para cada
+// ruta real escribe su propio archivo con el <title>/<meta>/Open Graph de esa página
+// y, dentro de <div id="root">, el HTML de la página ya renderizado (src/entry-server.jsx).
+// Así buscadores y asistentes de IA leen el texto sin ejecutar JavaScript; en el
+// navegador, React vuelve a montar la misma página. Genera también sitemap.xml,
+// rss.xml, robots.txt y los llms. Una URL que no existe no tiene archivo: nginx le
+// responde 404 de verdad.
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 
 import {
@@ -30,6 +30,9 @@ import * as nicaraguaDecide from '../src/content/nicaraguaDecide.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = join(__dirname, '..', 'dist');
+
+// El render de cada página, que deja `vite build --ssr src/entry-server.jsx`.
+const { render } = await import(pathToFileURL(join(__dirname, '..', 'dist-ssr', 'entry-server.js')).href);
 
 // src/content/posts.js usa import.meta.glob, que solo existe dentro de
 // Vite; aquí se leen los mismos .md directamente del disco.
@@ -116,16 +119,25 @@ function buildSeoBlock({
 }
 
 const SEO_BLOCK_RE = /<!--[^>]*SEO_START[^>]*-->[\s\S]*?<!--[^>]*SEO_END[^>]*-->/;
+const ROOT_VACIO = '<div id="root"></div>';
 
-function renderPage(meta) {
+// `routePath` es la dirección cuyo contenido se escribe dentro de #root.
+function renderPage(meta, routePath) {
   if (!SEO_BLOCK_RE.test(template)) {
     throw new Error('prerender: no se encontró el bloque SEO_START…SEO_END en dist/index.html');
   }
-  return template.replace(SEO_BLOCK_RE, buildSeoBlock(meta));
+  if (!template.includes(ROOT_VACIO)) {
+    throw new Error(`prerender: no se encontró ${ROOT_VACIO} en dist/index.html`);
+  }
+  const contenido = render(routePath);
+  // Una función como reemplazo: el HTML puede llevar "$" y no debe leerse como patrón.
+  return template
+    .replace(SEO_BLOCK_RE, () => buildSeoBlock(meta))
+    .replace(ROOT_VACIO, () => `<div id="root">${contenido}</div>`);
 }
 
 function writeRoute(routePath, meta) {
-  const html = renderPage(meta);
+  const html = renderPage(meta, routePath);
   if (routePath === '/') {
     writeFileSync(join(distDir, 'index.html'), html);
     return;
@@ -184,13 +196,16 @@ for (const p of PROXIMOS) {
 // 404 real, con robots:noindex — nginx la sirve con status 404
 writeFileSync(
   join(distDir, '404.html'),
-  renderPage({
-    title: 'Página no encontrada — OpenCivic Solutions',
-    description: 'Esta página no existe o se movió de lugar.',
-    image: DEFAULT_IMAGE,
-    url: SITE_URL + '/404.html',
-    noindex: true,
-  })
+  renderPage(
+    {
+      title: 'Página no encontrada — OpenCivic Solutions',
+      description: 'Esta página no existe o se movió de lugar.',
+      image: DEFAULT_IMAGE,
+      url: SITE_URL + '/404.html',
+      noindex: true,
+    },
+    '/404.html'
+  )
 );
 
 // sitemap.xml
@@ -258,8 +273,8 @@ ${posts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}) (${p.date}): ${p.
 `;
 writeFileSync(join(distDir, 'llms.txt'), llmsTxt);
 
-// llms-full.txt — el contenido completo en texto, porque las páginas se
-// montan con JavaScript y muchos rastreadores de IA no lo ejecutan.
+// llms-full.txt — todo el contenido en un solo archivo de texto, cómodo para
+// asistentes de IA (las páginas ya llevan su texto, pero repartido en HTML).
 const llmsFull = `# ${SITE_NAME} — contenido completo
 
 > ${DEFAULT_DESCRIPTION}

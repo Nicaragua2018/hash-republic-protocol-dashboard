@@ -13,9 +13,11 @@ import Contact from './pages/Contact';
 import RedirigirFuera, { PANEL_HRP_ARCHIVO } from './components/RedirigirFuera';
 import NotFound from './pages/NotFound';
 
-export default function App() {
+// Las rutas sin el router: el navegador las envuelve en BrowserRouter (App) y el
+// prerender en StaticRouter (src/entry-server.jsx), para escribir cada página ya llena.
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
       <IntroSplash />
       <Routes>
         <Route element={<SiteLayout />}>
@@ -32,6 +34,14 @@ export default function App() {
         {/* El panel técnico quedó archivado en GitHub. */}
         <Route path="/proyectos/hash-republic-protocol" element={<RedirigirFuera a={PANEL_HRP_ARCHIVO} />} />
       </Routes>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }
