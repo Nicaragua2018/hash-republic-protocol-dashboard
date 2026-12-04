@@ -12,3 +12,4 @@ honey/base
 
 # Artículos programados del blog: texto editorial, como los publicados.
 blog-pendientes
+dist-ssr

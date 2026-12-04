@@ -28,9 +28,10 @@ const markSeen = () => {
 
 export default function IntroSplash() {
   const videoRef = useRef(null);
-  // Decided on the first render (this site only renders in the browser),
-  // so returning visitors never see a flash of the splash.
+  // Decided on the first render, so returning visitors never see a flash of the
+  // splash. The build-time prerender (no window) writes the page without it.
   const [phase, setPhase] = useState(() => {
+    if (typeof window === 'undefined') return 'done';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return wasSeen() || reducedMotion ? 'done' : 'playing';
   }); // playing | leaving | done
@@ -39,6 +40,11 @@ export default function IntroSplash() {
     setPhase('leaving');
     window.setTimeout(() => setPhase('done'), 400);
   };
+
+  // El velo de index.html cubría la página escrita hasta que React tomara el control.
+  useEffect(() => {
+    document.documentElement.classList.remove('oc-intro-pendiente');
+  }, []);
 
   // Skipped or finished, the intro does not play again in this session.
   useEffect(() => {
