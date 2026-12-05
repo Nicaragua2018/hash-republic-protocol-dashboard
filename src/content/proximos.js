@@ -6,13 +6,6 @@
 
 const PROXIMOS = [
   {
-    fecha: '2026-12-07',
-    titulo: 'La necesaria modernización de las instituciones públicas',
-    slug: 'de-las-instituciones-analogicas-a-las-instituciones-programables',
-    sinopsis:
-      'La democracia está agotada y desactualizada. Votamos como en el siglo pasado y hacemos trámites pensados para el papel. Qué cambiar, qué proteger y por qué hay motivos de sobra para la esperanza.',
-  },
-  {
     fecha: '2026-12-14',
     titulo: 'Irlanda: 99 personas sorteadas que cambiaron un país',
     sinopsis:
