@@ -1,0 +1,81 @@
+name: Blog semanal
+
+# Cada lunes:
+#  - 6:00 en Nicaragua: publica el artículo del día si está aprobado (en
+#    blog-pendientes/ de master) y avisa con el material para el video.
+#  - 7:00 en Nicaragua: avisa del artículo del lunes siguiente para revisarlo.
+# Los avisos son issues asignados a Carlos: GitHub se los manda por correo.
+# La lógica está en scripts/blog-semanal.mjs.
+
+on:
+  schedule:
+    - cron: '0 12 * * 1'
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: 'aviso o publicar'
+        required: true
+        default: aviso
+        type: choice
+        options: [aviso, publicar]
+      fecha:
+        description: 'Fecha a usar como "hoy" (AAAA-MM-DD). Vacío = hoy.'
+        required: false
+
+concurrency:
+  group: blog-semanal
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: read
+  actions: write
+
+jobs:
+  semana:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ACCION: ${{ github.event_name == 'workflow_dispatch' && inputs.accion || (github.event.schedule == '0 12 * * 1' && 'publicar' || 'aviso') }}
+      FECHA: ${{ inputs.fecha }}
+      SALIDA: ${{ runner.temp }}/salida-blog.json
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Preparar
+        run: |
+          export PRS="$(gh pr list --state open --json number,url,headRefName)"
+          node scripts/blog-semanal.mjs "$ACCION" $FECHA
+
+      - name: Publicar en master
+        run: |
+          if [ "$(jq -r '.publicado // false' "$SALIDA")" != true ]; then exit 0; fi
+          npx prettier --write src/content/proximos.js
+          npm run format:check
+          npm run lint
+          npm test
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A blog-pendientes src/content
+          git commit -m "blog: publicar «$(jq -r .titulo "$SALIDA" | sed 's/^Publicado: //; s/ — material para el video$//')»"
+          git push origin HEAD:master || (git pull --rebase origin master && git push origin HEAD:master)
+          # Un push hecho con el token de Actions no lanza el despliegue: se lanza aquí.
+          gh workflow run deploy.yml --ref master
+
+      - name: Avisar a Carlos
+        run: |
+          titulo="$(jq -r '.titulo' "$SALIDA")"
+          if [ -z "$titulo" ]; then echo 'Nada que avisar esta semana.'; exit 0; fi
+          gh label create blog-semanal --color FBBF24 --description 'Avisos del blog semanal' --force
+          jq -r '.cuerpo' "$SALIDA" > "$RUNNER_TEMP/cuerpo.md"
+          gh issue create --title "$titulo" --body-file "$RUNNER_TEMP/cuerpo.md" \
+            --assignee Nicaragua2018 --label blog-semanal
