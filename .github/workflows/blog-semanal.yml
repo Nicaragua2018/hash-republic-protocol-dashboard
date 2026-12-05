@@ -40,7 +40,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       ACCION: ${{ github.event_name == 'workflow_dispatch' && inputs.accion || (github.event.schedule == '0 12 * * 1' && 'publicar' || 'aviso') }}
       FECHA: ${{ inputs.fecha }}
-      SALIDA: ${{ runner.temp }}/salida-blog.json
+      # El contexto runner no existe a nivel de job: ruta fija fuera del repositorio.
+      SALIDA: /tmp/salida-blog.json
     steps:
       - uses: actions/checkout@v7
         with:
