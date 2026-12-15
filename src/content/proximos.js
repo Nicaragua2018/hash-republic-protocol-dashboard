@@ -6,12 +6,6 @@
 
 const PROXIMOS = [
   {
-    fecha: '2026-12-14',
-    titulo: 'Irlanda: 99 personas sorteadas que cambiaron un país',
-    sinopsis:
-      'En Irlanda, 99 personas elegidas por sorteo pasaron meses escuchando a expertos y a gente afectada antes de opinar sobre temas que los políticos evitaban. Después votó el país entero. Lo que pasa cuando se le da tiempo y confianza a la gente común.',
-  },
-  {
     fecha: '2026-12-21',
     titulo: 'La silla vacía: separación familiar, exilio y presos políticos en Nicaragua',
     sinopsis:

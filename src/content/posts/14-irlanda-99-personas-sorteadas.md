@@ -2,7 +2,7 @@
 slug: irlanda-99-personas-sorteadas
 title: "Irlanda: 99 personas sorteadas que cambiaron un país"
 dek: "Irlanda sorteó a 99 personas para debatir lo que sus políticos evitaban, y el país votó después. Cómo funciona una asamblea ciudadana y qué le enseña a la diáspora de Nicaragua."
-date: 2026-12-14
+date: 2026-12-15
 author: Equipo OpenCivic
 ia: asistido
 image: /ilustracion-irlanda.svg
@@ -10,11 +10,11 @@ imageAlt: Ilustración dibujada a mano: una multitud de cabezas azules con algun
 ogImage: /og-irlanda.png
 ---
 
-En noviembre de 2016, Irlanda hizo algo que pocos países se atreven a hacer: sorteó a **99 personas comunes** y les pidió que estudiaran el tema que más dividía al país. Según el informe oficial de la Asamblea Ciudadana, durante cinco fines de semana escucharon a 25 expertos y pasaron más de 80 horas debatiendo. En mayo de 2018, el pueblo votó en referéndum y el 66,4 % apoyó el cambio que la asamblea había abierto.
+A finales de 2016, Irlanda hizo algo que pocos países se atreven a hacer: sorteó a **99 personas comunes** y les pidió que estudiaran el tema que más dividía al país. Según el informe oficial de la Asamblea Ciudadana, durante cinco fines de semana escucharon a 25 expertos y pasaron más de 80 horas debatiendo. En mayo de 2018, el pueblo votó en referéndum y el 66,4 % apoyó el cambio que la asamblea había abierto.
 
 ## El tema del que nadie quería hablar
 
-El tema era el aborto. Desde 1983, la Constitución irlandesa solo lo permitía cuando la vida de la madre corría peligro. Era de esos temas que dividen familias, parroquias y partidos, y que los políticos prefieren no tocar.
+El tema era el aborto. Desde 1983, la Constitución irlandesa protegía por igual la vida del no nacido y la de la madre, y en la práctica el aborto solo era legal cuando la vida de la madre corría peligro. Era de esos temas que dividen familias, parroquias y partidos, y que los políticos prefieren no tocar.
 
 No hace falta estar de acuerdo con lo que decidió Irlanda para aprender de **cómo** lo decidió. Lo que nos interesa aquí no es el resultado, sino el método: un país dividido encontró la forma de hablar de lo que no podía hablar.
 
@@ -34,17 +34,19 @@ Al final votaron en secreto. El 87 % recomendó no mantener el artículo de la C
 
 Irlanda ya había probado el método. Entre 2012 y 2014 funcionó la **Convención sobre la Constitución**: 66 ciudadanos sorteados, 33 políticos y un presidente independiente. Una de sus propuestas, el matrimonio entre personas del mismo sexo, llegó a referéndum el 22 de mayo de 2015 y lo aprobó el 62 % de los votantes.
 
-Desde entonces, Irlanda ha convocado asambleas sobre igualdad de género, la pérdida de biodiversidad, el consumo de drogas y el gobierno de Dublín. Ya son seis.
+Desde entonces, Irlanda ha convocado asambleas sobre igualdad de género, la pérdida de biodiversidad, el consumo de drogas y el gobierno de Dublín. Contando la Convención y la asamblea sobre el aborto, ya son seis.
 
 ## Lo que no salió bien
 
 Una asamblea no es magia. Sus recomendaciones **no obligan** a nadie: el propio sitio de las asambleas aclara que ni el gobierno ni el Parlamento están obligados a aceptarlas.
 
-Tampoco garantiza el resultado. En marzo de 2024, el gobierno llevó a referéndum dos reformas sobre la familia y los cuidados, temas que había estudiado la asamblea sobre igualdad de género. Pero la redacción final la escribió el gobierno, y organizaciones como el Consejo Nacional de Mujeres de Irlanda criticaron que era confusa. Más de dos tercios de los votantes dijeron que no a ambas reformas, y el primer ministro, Leo Varadkar, admitió que el gobierno «se equivocó».
+Tampoco garantiza el resultado. En marzo de 2024, el gobierno llevó a referéndum dos reformas sobre la familia y los cuidados, temas que había estudiado la asamblea sobre igualdad de género. Pero la redacción final la escribió el gobierno, y hasta el Consejo Nacional de Mujeres de Irlanda, que pedía el sí, lamentó que el gobierno cambiara la propuesta sobre los cuidados. Más de dos tercios de los votantes dijeron que no a ambas reformas, y el entonces primer ministro, Leo Varadkar, admitió que el gobierno «se equivocó».
 
 La lección es clara: **la asamblea abre la puerta, pero el que redacta decide cómo se cruza**. Si los políticos usan la asamblea como decorado, el pueblo deja de creer en ella.
 
 ## Lo que le enseña a la diáspora de Nicaragua
+
+Irlanda no es un país grande. Tiene unos 70.000 km², casi la mitad del territorio de Nicaragua (unos 130.000 km²), y unos 5,5 millones de habitantes, frente a casi 7 millones de nicaragüenses. Si allá bastaron 99 personas para representar a todo un país, aquí también se puede.
 
 Nicaragua no tiene hoy un Parlamento que escuche ni un gobierno que convoque asambleas. Pero el método de Irlanda no depende de eso. Depende de tres ideas que podemos practicar desde ya:
 
@@ -72,4 +74,8 @@ Si quieres ser parte, [súmate](/unirse) o [suscríbete al boletín](/blog#suscr
 - [The Irish Times (9 de marzo de 2024). Family and care referendums comprehensively defeated.](https://www.irishtimes.com/politics/2024/03/09/family-and-care-referendums-comprehensively-defeated/)
 - [The Irish Times (10 de marzo de 2024). Record referendum defeats indicate voters 'do not trust the Government'.](https://www.irishtimes.com/politics/2024/03/10/record-referendum-defeats-indicate-voters-do-not-trust-the-government)
 - [Wikipedia. March 2024 Irish constitutional referendums (origen de las reformas en la asamblea sobre igualdad de género).](https://en.wikipedia.org/wiki/March_2024_Irish_constitutional_referendums)
+- [Irish Examiner (diciembre de 2023). National Women's Council to consider 'significant change' to proposed wording on family and care.](https://www.irishexaminer.com/news/politics/arid-41284192.html)
+- [Naciones Unidas, UNdata. Nicaragua (superficie y población).](https://data.un.org/en/iso/ni.html)
+- [Wikipedia. Republic of Ireland (superficie).](https://en.wikipedia.org/wiki/Republic_of_Ireland)
+- [The Irish Times (24 de agosto de 2026). Population rises to 5.5m (cifras de la CSO a abril de 2026).](https://www.irishtimes.com/ireland/2026/08/24/population-rises-to-55m-but-number-of-under-14s-falls-below-1m-for-first-time-since-2014/)
 - [Nicaragua Decide, el proyecto de OpenCivic.](/proyectos)
