@@ -6,12 +6,6 @@
 
 const PROXIMOS = [
   {
-    fecha: '2026-12-21',
-    titulo: 'La silla vacía: separación familiar, exilio y presos políticos en Nicaragua',
-    sinopsis:
-      'En diciembre, muchas familias nicaragüenses ponen la mesa con una silla de más. Exilio, destierro y presos políticos: lo que la separación le hace a nuestras familias y a la salud mental de niños y jóvenes.',
-  },
-  {
     fecha: '2026-12-28',
     titulo: '¿Cómo decidir en grupo sin que gane el que más grita?',
     sinopsis:
