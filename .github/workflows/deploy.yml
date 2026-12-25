@@ -48,7 +48,18 @@ jobs:
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
           # The key is restricted on the server to a forced command
           # (/usr/local/bin/opencivic-deploy.sh), so no command is sent.
-          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes root@179.236.66.237
+          # Si el servidor no contesta (salida 255 = falló la conexión SSH, nada
+          # llegó a correr), se reintenta: el 21 dic 2026 un corte así dejó un
+          # artículo publicado en master pero no en el sitio.
+          for intento in 1 2 3 4 5; do
+            codigo=0
+            ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+              -o ConnectTimeout=30 root@179.236.66.237 || codigo=$?
+            [ "$codigo" -ne 255 ] && exit "$codigo"
+            echo "::warning::El servidor no contestó (intento $intento de 5); se reintenta en 2 minutos."
+            sleep 120
+          done
+          exit 255
 
       - name: Comprobar que el sitio responde
         # Containers being recreated (and Remark42 passing its healthcheck)
