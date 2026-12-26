@@ -7,9 +7,9 @@
 const PROXIMOS = [
   {
     fecha: '2026-12-28',
-    titulo: '¿Cómo decidir en grupo sin que gane el que más grita?',
+    titulo: 'La democracia muda y la justicia ciega',
     sinopsis:
-      'En la reunión familiar, en la cooperativa o en la directiva de la iglesia, siempre hay alguien que habla más fuerte. Unas reglas sencillas para que todos opinen, para que se escuche a quien calla y para que la decisión final sea de todos.',
+      'Un grupo puede decidir lo que casi nadie quiere si todos callan, y una cortina bastó para hacer más justas las audiciones de las grandes orquestas. Reglas sencillas para que todos opinen y se escuche a los callados.',
   },
   {
     fecha: '2027-01-04',
