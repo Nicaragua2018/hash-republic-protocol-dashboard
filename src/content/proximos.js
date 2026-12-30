@@ -6,7 +6,7 @@
 
 const PROXIMOS = [
   {
-    fecha: '2026-12-29',
+    fecha: '2026-12-28',
     titulo: 'La democracia muda y la justicia ciega',
     sinopsis:
       'Un grupo puede decidir lo que casi nadie quiere si todos callan, y una cortina bastó para hacer más justas las audiciones de las grandes orquestas. Reglas sencillas para que todos opinen y se escuche a los callados.',
