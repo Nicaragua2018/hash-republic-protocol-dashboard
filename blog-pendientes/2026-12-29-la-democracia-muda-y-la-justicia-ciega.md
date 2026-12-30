@@ -2,7 +2,7 @@
 slug: la-democracia-muda-y-la-justicia-ciega
 title: "La democracia muda y la justicia ciega"
 dek: "Toma de decisiones en grupo: reglas sencillas para que todos opinen y se escuche a los callados, en la familia, la cooperativa, la iglesia o la diáspora de Nicaragua."
-date: 2026-12-28
+date: 2026-12-29
 author: Equipo OpenCivic
 ia: asistido
 image: /ilustracion-democracia-muda.svg
