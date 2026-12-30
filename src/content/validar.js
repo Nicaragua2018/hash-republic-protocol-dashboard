@@ -1,5 +1,5 @@
 // Revisiones del contenido del blog. Corren en CI (npm test) para que un error
-// en el calendario semanal se detecte antes de publicar, no después.
+// en el calendario se detecte antes de publicar, no después.
 //
 // publicados y pendientes: artículos ya leídos con parsePost.
 // destacados: slugs que Inicio muestra. proximos: el calendario (proximos.js).

@@ -2,6 +2,10 @@
 
 Uso (dentro de la red de Docker):
   docker compose run --rm boletin-herramientas python configurar.py [--rotar-token]
+  docker compose run --rm boletin-herramientas python configurar.py --solo-envio
+
+--solo-envio solo actualiza los permisos del usuario de API (para el boletín
+de los lunes) y no toca los demás ajustes de Listmonk.
 
 Necesita BOLETIN_ADMIN_USER y BOLETIN_ADMIN_PASSWORD. Se usa durante la
 instalación, antes de que Carlos active el doble factor.
@@ -19,8 +23,12 @@ REVIEW_LIST = "Revisión"
 REVIEW_EMAIL = "info@opencivicsolutions.org"
 TEMPLATE_NAME = "OpenCivic"
 API_USER = "borradores"
-USER_ROLE = "borradores"
-LIST_ROLE = "solo-revision"
+# El usuario de API crea y envía el boletín de los lunes (semanal.py). Puede
+# enviar a la lista del blog, pero no ver ni exportar a sus suscriptores: no
+# tiene ningún permiso "subscribers:*".
+USER_ROLE = "boletin-semanal"
+LIST_ROLE = "envio-blog"
+USER_PERMS = ["campaigns:get", "campaigns:manage", "campaigns:send", "templates:get"]
 
 
 # El plan de correo de Hostinger solo permite un buzón: el boletín sale del
@@ -150,14 +158,19 @@ def ensure_template(lm: Client, body: str) -> None:
     print("plantilla creada")
 
 
-def ensure_roles(lm: Client, review_id: int) -> tuple[int, int]:
+def list_permissions(review_id: int, blog_id: int) -> list[dict]:
+    return [{"id": review_id, "permissions": ["list:get", "list:manage"]},
+            {"id": blog_id, "permissions": ["list:get"]}]
+
+
+def ensure_roles(lm: Client, review_id: int, blog_id: int) -> tuple[int, int]:
     user_role = next((r for r in lm.get("/api/roles/users") if r["name"] == USER_ROLE), None)
-    perms = ["campaigns:get", "campaigns:manage", "templates:get"]
+    perms = USER_PERMS
     if user_role is None:
         user_role = lm.post("/api/roles/users", {"name": USER_ROLE, "permissions": perms})
     else:
         lm.put(f"/api/roles/users/{user_role['id']}", {"name": USER_ROLE, "permissions": perms})
-    lists = [{"id": review_id, "permissions": ["list:get", "list:manage"]}]
+    lists = list_permissions(review_id, blog_id)
     list_role = next((r for r in lm.get("/api/roles/lists") if r["name"] == LIST_ROLE), None)
     if list_role is None:
         list_role = lm.post("/api/roles/lists", {"name": LIST_ROLE, "lists": lists})
@@ -171,14 +184,14 @@ def ensure_api_user(lm: Client, user_role_id: int, list_role_id: int, rotate: bo
     existing = next((u for u in users if u["username"] == API_USER), None)
     if existing and not rotate:
         lm.put(f"/api/users/{existing['id']}", {
-            "username": API_USER, "name": "Borradores de artículos", "type": "api",
+            "username": API_USER, "name": "Boletín de los lunes", "type": "api",
             "status": "enabled", "user_role_id": user_role_id, "list_role_id": list_role_id})
         print("usuario de API: ya existía (el token no cambia)")
         return
     if existing:
         lm.delete(f"/api/users/{existing['id']}")
     created = lm.post("/api/users", {
-        "username": API_USER, "name": "Borradores de artículos", "type": "api",
+        "username": API_USER, "name": "Boletín de los lunes", "type": "api",
         "status": "enabled", "user_role_id": user_role_id, "list_role_id": list_role_id})
     print(f"BOLETIN_BORRADORES_TOKEN={API_USER}:{created['password']}")
 
@@ -187,16 +200,23 @@ def main() -> None:
     lm = Client(os.environ.get("LISTMONK_URL", "http://listmonk:9000"))
     lm.wait_ready()
     lm.login(os.environ["BOLETIN_ADMIN_USER"], os.environ["BOLETIN_ADMIN_PASSWORD"])
+    if "--solo-envio" in sys.argv:
+        blog_id = ensure_list(lm, BLOG_LIST, "public", "double")
+        review_id = ensure_list(lm, REVIEW_LIST, "private", "single")
+        user_role_id, list_role_id = ensure_roles(lm, review_id, blog_id)
+        ensure_api_user(lm, user_role_id, list_role_id, rotate=False)
+        print("permisos para el boletín de los lunes: listos")
+        return
     configure_settings(lm, os.environ["BOLETIN_ROOT_URL"])
     lm.wait_ready()  # Listmonk se reinicia al guardar los ajustes.
     lm.login(os.environ["BOLETIN_ADMIN_USER"], os.environ["BOLETIN_ADMIN_PASSWORD"])
     remove_sample_lists(lm)
-    ensure_list(lm, BLOG_LIST, "public", "double")
+    blog_id = ensure_list(lm, BLOG_LIST, "public", "double")
     review_id = ensure_list(lm, REVIEW_LIST, "private", "single")
     ensure_review_subscriber(lm, review_id)
     with open(os.path.join(os.path.dirname(__file__), "plantilla-correo.html"), encoding="utf-8") as f:
         ensure_template(lm, f.read())
-    user_role_id, list_role_id = ensure_roles(lm, review_id)
+    user_role_id, list_role_id = ensure_roles(lm, review_id, blog_id)
     ensure_api_user(lm, user_role_id, list_role_id, rotate="--rotar-token" in sys.argv)
     print("configuración: lista")
 

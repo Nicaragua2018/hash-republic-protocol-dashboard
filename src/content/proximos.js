@@ -1,4 +1,6 @@
-// Calendario de próximos artículos del blog: uno por semana, cada lunes.
+// Calendario de próximos artículos del blog. Las fechas son orientativas: un
+// artículo se publica el día que se aprueba (al unir su PR), y el correo a los
+// suscriptores sale cada lunes con lo publicado en la semana.
 // Al publicar uno, se quita de aquí en el mismo PR que agrega el artículo.
 // `slug` solo lo llevan los artículos que ya estuvieron publicados y vuelven:
 // así su dirección muestra cuándo regresan en vez de una página rota.

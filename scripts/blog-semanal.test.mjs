@@ -10,7 +10,8 @@ import {
   secciones,
   textoAviso,
   textoPublicado,
-  textoNoAprobado,
+  pendientesParaHoy,
+  proximaEntrada,
 } from './blog-semanal.mjs';
 
 const calendario = readFileSync(
@@ -54,6 +55,7 @@ test('el aviso dice la idea principal y cómo aprobar', () => {
   assert.match(cuerpo, /@Nicaragua2018/);
   assert.match(cuerpo, /La idea\./);
   assert.match(cuerpo, /une la 44/);
+  assert.match(cuerpo, /boletín del lunes/);
   assert.match(textoAviso({ entrada, pendiente: 'x.md' }).cuerpo, /Ya está aprobado/);
   assert.match(textoAviso({ entrada }).cuerpo, /Todavía no hay borrador/);
 });
@@ -65,8 +67,21 @@ test('el aviso de publicado trae el enlace y el esqueleto del video', () => {
   assert.match(cuerpo, /1\. Uno/);
   assert.match(cuerpo, /og-irlanda\.png/);
   assert.doesNotMatch(cuerpo, /Fuentes/);
+  assert.match(cuerpo, /boletín del lunes/);
 });
 
-test('si no está aprobado, lo dice', () => {
-  assert.match(textoNoAprobado(entrada).cuerpo, /no estaba aprobado/);
+test('publica los pendientes cuya fecha ya llegó, el día que sea', () => {
+  const archivos = ['2027-01-07-b.md', '2027-01-05-a.md', '2027-02-15-c.md', 'LEEME.md'];
+  assert.deepEqual(pendientesParaHoy(archivos, '2027-01-07'), ['2027-01-05-a.md', '2027-01-07-b.md']);
+  assert.deepEqual(pendientesParaHoy(archivos, '2027-01-04'), []);
+});
+
+test('el aviso busca el próximo artículo de los siete días siguientes', () => {
+  const cal = [
+    { fecha: '2027-01-06', titulo: 'A' },
+    { fecha: '2027-01-20', titulo: 'B' },
+  ];
+  assert.equal(proximaEntrada(cal, '2027-01-04').titulo, 'A');
+  assert.equal(proximaEntrada(cal, '2027-01-06'), undefined);
+  assert.equal(proximaEntrada(cal, '2027-01-13').titulo, 'B');
 });

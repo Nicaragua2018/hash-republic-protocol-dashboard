@@ -10,13 +10,11 @@ test('cada entrada tiene fecha, título y sinopsis', () => {
   }
 });
 
-// Uno por lunes como mucho. Puede quedar una semana vacía: si un artículo no se
-// aprobó a tiempo, se queda en su fecha y los siguientes se publican igual.
-test('todos los lunes, en orden, como mucho uno por semana', () => {
-  const dias = PROXIMOS.map((p) => new Date(`${p.fecha}T12:00:00Z`));
-  for (const d of dias) assert.equal(d.getUTCDay(), 1, `no es lunes: ${d.toISOString()}`);
-  for (let i = 1; i < dias.length; i++) {
-    assert.ok((dias[i] - dias[i - 1]) / 86_400_000 >= 7, `menos de una semana entre ${i - 1} y ${i}`);
+// Las fechas son orientativas y pueden caer cualquier día; el correo a los
+// suscriptores sale aparte, cada lunes. Solo se pide orden y una por día.
+test('en orden, como mucho uno por día', () => {
+  for (let i = 1; i < PROXIMOS.length; i++) {
+    assert.ok(PROXIMOS[i].fecha > PROXIMOS[i - 1].fecha, `fuera de orden: ${PROXIMOS[i].titulo}`);
   }
 });
 

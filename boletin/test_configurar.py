@@ -74,5 +74,18 @@ class ListasDeEjemploTest(unittest.TestCase):
         self.assertEqual(configurar.sample_subscriber_ids(subs), [1, 2])
 
 
+class PermisosTest(unittest.TestCase):
+    """El usuario de API envía el boletín, pero nunca ve a los suscriptores."""
+
+    def test_sin_permisos_de_suscriptores(self):
+        self.assertIn("campaigns:send", configurar.USER_PERMS)
+        self.assertFalse([p for p in configurar.USER_PERMS if p.startswith("subscribers:")])
+
+    def test_lista_del_blog_solo_lectura(self):
+        listas = {x["id"]: x["permissions"] for x in configurar.list_permissions(review_id=4, blog_id=3)}
+        self.assertEqual(listas[3], ["list:get"])
+        self.assertEqual(listas[4], ["list:get", "list:manage"])
+
+
 if __name__ == "__main__":
     unittest.main()
