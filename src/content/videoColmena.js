@@ -12,7 +12,7 @@ export const ESCENAS = [
 export const ALT_FIJA =
   'Panal de fotos de Nicaragua: volcanes, la Catedral de Granada, un guardabarranco, ' +
   'un sacuanjoche, el Güegüense y la bandera, con la imagen de Renacer en el centro y ' +
-  'Honey, la abeja, a un lado. Arriba dice: «Una República para todos: una colmena ' +
+  'un guardabarranco de peluche volando a un lado. Arriba dice: «Una República para todos: una colmena ' +
   'democrática y cooperativa».';
 
 // Aviso de cambios que piden las licencias CC BY y CC BY-SA; va junto a los créditos.
