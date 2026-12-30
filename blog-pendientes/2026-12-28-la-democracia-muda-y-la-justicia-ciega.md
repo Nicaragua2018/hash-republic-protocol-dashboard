@@ -26,6 +26,8 @@ Harvey publicó la historia en la revista *Organizational Dynamics* con el títu
 
 Eso es la democracia muda. Hay reunión, hay votación y hasta hay aplausos, pero la decisión no es de todos. Es del que habló primero, del que habla más fuerte o del que tiene más poder.
 
+En 1863, en su discurso de Gettysburg, Abraham Lincoln habló del «gobierno del pueblo, por el pueblo y para el pueblo». Así se nos presenta la democracia. Pero si el pueblo calla, ese poder deja de ser suyo: lo ejerce otro en su nombre.
+
 Pasa en la reunión familiar, en la cooperativa, en la directiva de la iglesia y en el partido. Y pasa más en los pueblos que aprendieron a tener miedo. En [La silla vacía](/blog/la-silla-vacia) contamos cómo un niño que ve que hablar le cuesta caro a su familia aprende que **es mejor callar**. Esa **desconfianza implantada**, de la que hablamos en [¿De qué tenemos que hablar primero?](/blog/de-que-hablar-primero), no se queda en casa: llega a cada asamblea donde nadie se atreve a ser el primero en decir que no.
 
 Un caudillo no necesita que todos lo apoyen. Le basta con que nadie diga lo que piensa.
@@ -67,6 +69,8 @@ Si quieres ser parte, [súmate](/unirse) o [suscríbete al boletín](/blog#suscr
 
 - [Wikipedia. Paradoja de Abilene (incluye la referencia al artículo original: Harvey, J. B., 1974, «The Abilene Paradox: The Management of Agreement», *Organizational Dynamics*, 3, 63-80).](https://en.wikipedia.org/wiki/Abilene_paradox)
 - [Palouse Mindfulness (2022). The Abilene paradox: When not rocking the boat may sink the boat (resumen de la anécdota de Harvey).](https://palousemindfulness.com/docs/Abilene-Paradox.pdf)
+- [Biblioteca del Congreso de Estados Unidos. The Gettysburg Address (exposición en línea sobre el discurso de Lincoln del 19 de noviembre de 1863).](https://www.loc.gov/exhibits/gettysburg-address/)
+- [Wikipedia. Gettysburg Address (texto completo del discurso).](https://en.wikipedia.org/wiki/Gettysburg_Address)
 - [Goldin, C. y Rouse, C. (2000). Orchestrating Impartiality: The Impact of «Blind» Auditions on Female Musicians. *American Economic Review*, 90(4), 715-741.](https://www.aeaweb.org/articles?id=10.1257/aer.90.4.715)
 - [Real Academia Sueca de Ciencias (9 de octubre de 2023). Comunicado del Premio de Ciencias Económicas 2023 a Claudia Goldin.](https://www.nobelprize.org/prizes/economic-sciences/2023/press-release/)
 - [Nicaragua Decide, el proyecto de OpenCivic.](/proyectos)
