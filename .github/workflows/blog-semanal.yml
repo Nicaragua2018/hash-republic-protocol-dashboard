@@ -1,15 +1,16 @@
 name: Blog semanal
 
-# Cada lunes:
-#  - 6:00 en Nicaragua: publica el artículo del día si está aprobado (en
-#    blog-pendientes/ de master) y avisa con el material para el video.
-#  - 7:00 en Nicaragua: avisa del artículo del lunes siguiente para revisarlo.
+#  - Cada día, 6:00 en Nicaragua: publica los artículos de blog-pendientes/ cuya
+#    fecha ya llegó y avisa con el material para el video. (Lo normal es que un
+#    artículo se publique al unir su PR; esto es para los que esperan una fecha.)
+#  - Cada lunes, 7:00 en Nicaragua: avisa del próximo artículo del calendario.
 # Los avisos son issues asignados a Carlos: GitHub se los manda por correo.
-# La lógica está en scripts/blog-semanal.mjs.
+# El correo a los suscriptores no sale de aquí: lo envía el VPS cada lunes
+# (boletin/semanal.py). La lógica está en scripts/blog-semanal.mjs.
 
 on:
   schedule:
-    - cron: '0 12 * * 1'
+    - cron: '0 12 * * *'
     - cron: '0 13 * * 1'
   workflow_dispatch:
     inputs:
@@ -38,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      ACCION: ${{ github.event_name == 'workflow_dispatch' && inputs.accion || (github.event.schedule == '0 12 * * 1' && 'publicar' || 'aviso') }}
+      ACCION: ${{ github.event_name == 'workflow_dispatch' && inputs.accion || (github.event.schedule == '0 12 * * *' && 'publicar' || 'aviso') }}
       FECHA: ${{ inputs.fecha }}
       # El contexto runner no existe a nivel de job: ruta fija fuera del repositorio.
       SALIDA: /tmp/salida-blog.json

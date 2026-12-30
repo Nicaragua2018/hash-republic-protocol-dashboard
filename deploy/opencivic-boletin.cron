@@ -1,0 +1,8 @@
+# Boletín de los lunes de OpenCivic. Se instala una vez, a mano:
+#   cp /docker/hrp-dashboard/deploy/opencivic-boletin.cron /etc/cron.d/opencivic-boletin
+# Lo prueba cada hora de 13:00 a 18:00 UTC (7:00 a 12:00 en Nicaragua). semanal.py
+# solo envía los lunes desde las 7:00 de Nicaragua y nunca dos veces la misma
+# semana: las otras horas sirven por si Listmonk o el servidor fallan una vez.
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+0 13-18 * * 1 root cd /docker/hrp-dashboard && docker compose run --rm -T boletin-herramientas python semanal.py </dev/null >>/var/log/opencivic-boletin.log 2>&1

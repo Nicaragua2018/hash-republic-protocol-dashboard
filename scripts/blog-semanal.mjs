@@ -1,12 +1,16 @@
-// El ciclo semanal del blog, automático. Lo corre .github/workflows/blog-semanal.yml:
+// El ciclo del blog, automático. Lo corre .github/workflows/blog-semanal.yml:
 //
-//   aviso     (cada lunes) Avisa a Carlos del artículo del lunes siguiente: su idea
-//             principal y dónde revisarlo. Aprobarlo es unir su PR («une la N»): así
-//             queda en blog-pendientes/ de master.
-//   publicar  (cada lunes) Si el artículo de hoy está aprobado, lo pasa de
-//             blog-pendientes/ a src/content/posts/ y lo quita del calendario. Después
-//             avisa con el material para el video. Si no está aprobado, no publica nada
-//             y avisa de eso.
+//   aviso     (cada lunes) Avisa a Carlos del próximo artículo del calendario de los
+//             siete días siguientes: su idea principal y dónde revisarlo.
+//   publicar  (cada día) Publica los artículos de blog-pendientes/ cuya fecha ya llegó:
+//             los pasa a src/content/posts/ y los quita del calendario. Después avisa
+//             con el material para el video.
+//
+// Lo normal es que un artículo se publique al unir su PR («une la N»), cualquier
+// día: el PR lo agrega directo a src/content/posts/. blog-pendientes/ queda para
+// los que se aprueban antes y deben esperar a una fecha. El correo a los
+// suscriptores sale aparte, cada lunes, con lo publicado en la semana
+// (boletin/semanal.py).
 //
 // Uso: node scripts/blog-semanal.mjs aviso|publicar [AAAA-MM-DD]
 // Escribe en $SALIDA (o en la carpeta temporal, salida-blog.json) { titulo, cuerpo, publicado }.
@@ -50,14 +54,14 @@ export function secciones(markdown) {
 
 export function textoAviso({ entrada, pendiente, pr }) {
   const estado = pendiente
-    ? '✅ **Ya está aprobado** (está en `blog-pendientes/`). Se publicará solo el lunes.'
+    ? `✅ **Ya está aprobado** (está en \`blog-pendientes/\`). Se publicará solo el ${entrada.fecha}.`
     : pr
-      ? `📝 **Borrador listo para revisar:** ${pr.url}\nPara aprobarlo, escribe a Claude «une la ${pr.number}». Si no lo apruebas antes del lunes, no se publica.`
-      : '⚠️ **Todavía no hay borrador.** Pídele a Claude: «escribe el artículo del ' + entrada.fecha + '».';
+      ? `📝 **Borrador listo para revisar:** ${pr.url}\nPara publicarlo, escribe a Claude «une la ${pr.number}». Sale en el momento, el día que sea, y entra en el boletín del lunes siguiente.`
+      : '⚠️ **Todavía no hay borrador.** Pídele a Claude: «escribe el artículo de ' + entrada.titulo + '».';
   return {
-    titulo: `Revisar: ${entrada.titulo} (sale el lunes ${entrada.fecha})`,
+    titulo: `Revisar: ${entrada.titulo} (previsto para el ${entrada.fecha})`,
     cuerpo: [
-      `${RESPONSABLE}, el lunes ${entrada.fecha} sale este artículo.`,
+      `${RESPONSABLE}, el ${entrada.fecha} está previsto este artículo. Si no está listo, no pasa nada: se publica cuando lo apruebes.`,
       '',
       `### ${entrada.titulo}`,
       '',
@@ -90,20 +94,20 @@ export function textoPublicado({ post, markdown }) {
       '',
       'Para el guion completo, pídele a Claude: «haz el video de ' + post.title + '».',
       '',
-      'El borrador del boletín para los suscriptores ya se creó; envíalo cuando quieras.',
+      'Les llegará a los suscriptores en el boletín del lunes, sin que hagas nada.',
     ].join('\n'),
   };
 }
 
-export function textoNoAprobado(entrada) {
-  return {
-    titulo: `No se publicó: ${entrada.titulo}`,
-    cuerpo: [
-      `${RESPONSABLE}, hoy (${entrada.fecha}) tocaba «${entrada.titulo}», pero no estaba aprobado, así que no se publicó nada.`,
-      '',
-      'Si quieres publicarlo, apruébalo («une la N») y pídele a Claude que lo publique o que le dé otra fecha.',
-    ].join('\n'),
-  };
+// Los pendientes cuya fecha ya llegó, del más antiguo al más nuevo.
+export function pendientesParaHoy(archivos, hoy) {
+  return archivos.filter((f) => /^\d{4}-\d{2}-\d{2}-/.test(f) && f.slice(0, 10) <= hoy).sort();
+}
+
+// La primera entrada del calendario de los siete días siguientes a hoy.
+export function proximaEntrada(proximos, hoy) {
+  const hasta = sumarDias(hoy, 7);
+  return proximos.find((p) => p.fecha > hoy && p.fecha <= hasta);
 }
 
 function main() {
@@ -119,27 +123,33 @@ function main() {
   // proximos.js es un módulo; se importa después de leerlo como texto.
   return import(pathToFileURL(rutaCal).href).then(({ default: PROXIMOS }) => {
     if (accion === 'aviso') {
-      const fecha = sumarDias(hoy, 7);
-      const entrada = PROXIMOS.find((p) => p.fecha === fecha);
+      const entrada = proximaEntrada(PROXIMOS, hoy);
       if (!entrada) return escribir({ titulo: '' });
-      const pendiente = pendientes.find((f) => f.startsWith(fecha));
+      const pendiente = pendientes.find((f) => f.startsWith(entrada.fecha));
       const prs = JSON.parse(process.env.PRS || '[]');
-      const pr = prs.find((p) => p.headRefName.startsWith(`blog/${fecha}`));
+      const pr = prs.find((p) => p.headRefName.startsWith(`blog/${entrada.fecha}`));
       return escribir(textoAviso({ entrada, pendiente, pr }));
     }
 
     if (accion === 'publicar') {
-      const entrada = PROXIMOS.find((p) => p.fecha === hoy);
-      if (!entrada) return escribir({ titulo: '' });
-      const archivo = pendientes.find((f) => f.startsWith(hoy));
-      if (!archivo) return escribir(textoNoAprobado(entrada));
+      const archivos = pendientesParaHoy(pendientes, hoy);
+      if (!archivos.length) return escribir({ titulo: '' });
 
-      const markdown = readFileSync(`${raiz}blog-pendientes/${archivo}`, 'utf8');
-      const post = parsePost(markdown, archivo);
-      const numero = siguienteNumero(readdirSync(`${raiz}src/content/posts`));
-      renameSync(`${raiz}blog-pendientes/${archivo}`, `${raiz}src/content/posts/${numero}-${post.slug}.md`);
-      writeFileSync(rutaCal, quitarDelCalendario(calendario, hoy));
-      return escribir({ ...textoPublicado({ post, markdown }), publicado: true });
+      let cal = calendario;
+      const avisos = archivos.map((archivo) => {
+        const markdown = readFileSync(`${raiz}blog-pendientes/${archivo}`, 'utf8');
+        const post = parsePost(markdown, archivo);
+        const numero = siguienteNumero(readdirSync(`${raiz}src/content/posts`));
+        renameSync(`${raiz}blog-pendientes/${archivo}`, `${raiz}src/content/posts/${numero}-${post.slug}.md`);
+        cal = quitarDelCalendario(cal, archivo.slice(0, 10));
+        return textoPublicado({ post, markdown });
+      });
+      writeFileSync(rutaCal, cal);
+      return escribir({
+        titulo: avisos.map((a) => a.titulo).join(' · '),
+        cuerpo: avisos.map((a) => a.cuerpo).join('\n\n---\n\n'),
+        publicado: true,
+      });
     }
 
     throw new Error('Uso: node scripts/blog-semanal.mjs aviso|publicar [AAAA-MM-DD]');
